@@ -28,7 +28,7 @@ Before any data can be read from an encrypted database the key and cipher must b
 ```cpp
 db.execute(R"(
 
-PRAGMA plain_key="password123";
+PRAGMA key="x'646f6e27742074656c6c20616e796f6e65203a29'";
 PRAGMA cipher="aes-256-gcm";
 
 )");
@@ -38,12 +38,16 @@ Available ciphers are:
 - `null` which does not encrypt
 - `aes-128-gcm`, `aes-192-gcm` and `aes-256-gcm`
 
+Available key formats:
+- `r` for a raw key (*no escape characters supported*)
+- `x` for a hex key
+
 ### Existing Plain-Text Database
 ```cpp
 db.execute(R"(
 
 PRAGMA crypt_transformation=1;
-PRAGMA plain_key="password123";
+PRAGMA key="r'password123'";
 PRAGMA cipher="aes-256-gcm";
 VACUUM;
 PRAGMA crypt_transformation=1;
@@ -55,11 +59,11 @@ PRAGMA crypt_transformation=1;
 ```cpp
 db.execute(R"(
 
-PRAGMA plain_key="old password";
+PRAGMA key="r'old password'";
 PRAGMA cipher="aes-128-gcm";
 
 PRAGMA crypt_transformation=1;
-PRAGMA plain_key="new password";
+PRAGMA key="r'new password'";
 PRAGMA cipher="aes-256-gcm";
 VACUUM;
 PRAGMA crypt_transformation=1;
