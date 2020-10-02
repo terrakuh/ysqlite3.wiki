@@ -50,7 +50,7 @@ PRAGMA crypt_transformation=1;
 PRAGMA key="r'password123'";
 PRAGMA cipher="aes-256-gcm";
 VACUUM;
-PRAGMA crypt_transformation=1;
+PRAGMA crypt_transformation=0;
 
 )");
 ```
@@ -66,7 +66,7 @@ PRAGMA crypt_transformation=1;
 PRAGMA key="r'new password'";
 PRAGMA cipher="aes-256-gcm";
 VACUUM;
-PRAGMA crypt_transformation=1;
+PRAGMA crypt_transformation=0;
 
 )");
 ```
